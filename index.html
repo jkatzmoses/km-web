@@ -3,17 +3,1501 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KM Web</title>
+  <title>Jonathan Katz-Moses — Woodworking Creator & Entrepreneur</title>
+  <meta name="description" content="Jonathan Katz-Moses — Founder & CEO of KM Tools, woodworking creator, YouTube educator, and entrepreneur based in Santa Barbara, CA.">
+  <meta property="og:title" content="Jonathan Katz-Moses">
+  <meta property="og:description" content="Founder & CEO of KM Tools. 590K+ YouTube subscribers. King of the Dovetail Joint.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+
   <style>
-    body { font-family: system-ui, sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; background: #0a0a0a; color: #fff; }
-    h1 { font-size: 2.5rem; letter-spacing: -1px; }
-    p { color: #888; }
+    /* ─── Reset & Base ─────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #111010;
+      --bg2:       #181614;
+      --bg3:       #201d1a;
+      --gold:      #d4a96a;
+      --gold-lt:   #e8c48e;
+      --gold-dk:   #a0723a;
+      --white:     #f5f0eb;
+      --muted:     #8a8278;
+      --border:    rgba(212,169,106,0.15);
+      --radius:    12px;
+      --transition: 0.3s ease;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ─── Nav ──────────────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 2.5rem;
+      background: rgba(17,16,16,0);
+      backdrop-filter: blur(0px);
+      border-bottom: 1px solid transparent;
+      transition: background 0.4s, backdrop-filter 0.4s, border-color 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(17,16,16,0.88);
+      backdrop-filter: blur(16px);
+      border-color: var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.25rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color var(--transition);
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-cta {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.55rem 1.4rem;
+      border: 1px solid var(--gold);
+      border-radius: 4px;
+      color: var(--gold);
+      transition: background var(--transition), color var(--transition);
+    }
+    .nav-cta:hover {
+      background: var(--gold);
+      color: var(--bg);
+    }
+
+    /* hamburger */
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      transition: var(--transition);
+    }
+
+    /* ─── Hero ─────────────────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 7rem 2rem 4rem;
+    }
+
+    /* Grain texture overlay */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.4;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Radial glow */
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: -20%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 900px;
+      background: radial-gradient(circle, rgba(212,169,106,0.12) 0%, transparent 65%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 860px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.75rem;
+      padding: 0.4rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      background: rgba(212,169,106,0.05);
+    }
+    .hero-eyebrow::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.2rem, 8vw, 7rem);
+      font-weight: 900;
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      margin-bottom: 0.25rem;
+    }
+    .hero h1 .accent {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      font-weight: 300;
+      color: var(--muted);
+      margin: 1.5rem auto 2.5rem;
+      max-width: 560px;
+      line-height: 1.55;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--gold);
+      color: #0e0c0a;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.85rem 2rem;
+      border-radius: 4px;
+      transition: background var(--transition), transform var(--transition);
+    }
+    .btn-primary:hover { background: var(--gold-lt); transform: translateY(-2px); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: transparent;
+      color: var(--white);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.85rem 2rem;
+      border-radius: 4px;
+      border: 1px solid rgba(245,240,235,0.2);
+      transition: border-color var(--transition), color var(--transition), transform var(--transition);
+    }
+    .btn-secondary:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.1); }
+    }
+
+    /* ─── Stats Bar ─────────────────────────────────────────────────── */
+    .stats-bar {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 3rem 2rem;
+    }
+    .stats-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+    .stat-item {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      border-right: 1px solid var(--border);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ─── Sections (shared) ─────────────────────────────────────────── */
+    section { padding: 7rem 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+    }
+    .section-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    /* divider */
+    .divider {
+      width: 48px;
+      height: 3px;
+      background: var(--gold);
+      border-radius: 2px;
+      margin-bottom: 2.5rem;
+    }
+
+    /* ─── About ─────────────────────────────────────────────────────── */
+    .about { background: var(--bg); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+    .about-img-wrap {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      aspect-ratio: 4/5;
+      background: var(--bg3);
+    }
+    .about-img-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--bg3) 0%, #2a2218 100%);
+    }
+    .about-img-placeholder svg {
+      opacity: 0.12;
+      width: 120px;
+    }
+    /* decorative corner accent */
+    .about-img-wrap::after {
+      content: '';
+      position: absolute;
+      bottom: -12px; right: -12px;
+      width: 80%;
+      height: 80%;
+      border: 2px solid var(--gold);
+      border-radius: var(--radius);
+      z-index: -1;
+      opacity: 0.3;
+    }
+
+    .about-badge {
+      position: absolute;
+      bottom: 1.5rem;
+      left: -1.5rem;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+    .badge-title {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .badge-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .about-content p {
+      font-size: 1.05rem;
+      color: rgba(245,240,235,0.75);
+      line-height: 1.8;
+      margin-bottom: 1.25rem;
+    }
+
+    .about-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 2rem;
+    }
+    .pill {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      padding: 0.4rem 0.9rem;
+      border-radius: 100px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: rgba(212,169,106,0.04);
+      transition: border-color var(--transition), color var(--transition);
+    }
+    .pill:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .about-km-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 2.5rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold);
+      transition: gap var(--transition);
+    }
+    .about-km-link:hover { gap: 0.75rem; }
+    .about-km-link svg { width: 16px; transition: transform var(--transition); }
+    .about-km-link:hover svg { transform: translateX(4px); }
+
+    /* ─── Videos ────────────────────────────────────────────────────── */
+    .videos { background: var(--bg2); }
+    .videos-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .video-card {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+    .video-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(212,169,106,0.35);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+    }
+
+    /* Main/featured embed */
+    .video-card.featured {
+      grid-column: 1 / -1;
+    }
+    .video-card.featured .video-embed { aspect-ratio: 16/7; }
+
+    .video-embed {
+      position: relative;
+      aspect-ratio: 16/9;
+      background: #000;
+    }
+    .video-embed iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .video-info {
+      padding: 1.25rem 1.5rem;
+    }
+    .video-tag {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+    .video-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1.4;
+    }
+
+    .videos-cta {
+      text-align: center;
+      margin-top: 3rem;
+    }
+
+    /* ─── Quotes ─────────────────────────────────────────────────────── */
+    .quotes { background: var(--bg); overflow: hidden; }
+    .quotes-container { max-width: 1100px; margin: 0 auto; }
+
+    .quotes-track-wrap {
+      position: relative;
+    }
+    .quotes-track-wrap::before,
+    .quotes-track-wrap::after {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 120px;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .quotes-track-wrap::before {
+      left: 0;
+      background: linear-gradient(to right, var(--bg), transparent);
+    }
+    .quotes-track-wrap::after {
+      right: 0;
+      background: linear-gradient(to left, var(--bg), transparent);
+    }
+
+    .quotes-carousel {
+      display: flex;
+      gap: 1.5rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      padding: 1rem 0 2rem;
+      -webkit-overflow-scrolling: touch;
+    }
+    .quotes-carousel::-webkit-scrollbar { display: none; }
+
+    .quote-card {
+      flex: 0 0 clamp(280px, 42vw, 500px);
+      scroll-snap-align: start;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      position: relative;
+      transition: border-color var(--transition);
+    }
+    .quote-card:hover { border-color: rgba(212,169,106,0.35); }
+
+    .quote-mark {
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem;
+      line-height: 0.6;
+      color: var(--gold);
+      opacity: 0.25;
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .quote-text {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1rem, 1.8vw, 1.2rem);
+      font-style: italic;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--white);
+      margin-bottom: 1.75rem;
+    }
+    .quote-attr {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .quotes-dots {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+      margin-top: 1.5rem;
+    }
+    .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--border);
+      cursor: pointer;
+      transition: background var(--transition), width var(--transition);
+      border: none;
+    }
+    .dot.active {
+      width: 24px;
+      border-radius: 3px;
+      background: var(--gold);
+    }
+
+    /* ─── Business ──────────────────────────────────────────────────── */
+    .business { background: var(--bg2); }
+    .business-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    .biz-card {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+    .biz-card:hover {
+      border-color: rgba(212,169,106,0.35);
+      transform: translateY(-4px);
+    }
+    .biz-card.wide { grid-column: 1 / -1; }
+
+    .biz-icon {
+      width: 44px; height: 44px;
+      border-radius: 8px;
+      background: rgba(212,169,106,0.1);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+    .biz-icon svg { width: 22px; color: var(--gold); }
+
+    .biz-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.75rem;
+    }
+    .biz-card p {
+      font-size: 0.92rem;
+      color: rgba(245,240,235,0.65);
+      line-height: 1.7;
+    }
+
+    .philosophy-list {
+      list-style: none;
+      margin-top: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .philosophy-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: 0.92rem;
+      color: rgba(245,240,235,0.65);
+      line-height: 1.5;
+    }
+    .philosophy-list li::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+      margin-top: 0.5rem;
+    }
+
+    /* ─── Social ────────────────────────────────────────────────────── */
+    .social { background: var(--bg); }
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-top: 3rem;
+    }
+    .social-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+      cursor: pointer;
+    }
+    .social-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(212,169,106,0.4);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+    .social-icon {
+      width: 52px; height: 52px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .social-icon svg { width: 28px; height: 28px; }
+    .si-yt  { background: rgba(255,0,0,0.12); color: #ff4444; }
+    .si-ig  { background: rgba(225,48,108,0.12); color: #e1306c; }
+    .si-tt  { background: rgba(105,201,208,0.12); color: #69c9d0; }
+    .si-li  { background: rgba(10,102,194,0.12); color: #0a66c2; }
+
+    .social-name {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+    .social-handle {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .social-stat {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    /* ─── CTA Banner ────────────────────────────────────────────────── */
+    .cta-banner {
+      padding: 6rem 2rem;
+      background: linear-gradient(135deg, #1a1410 0%, var(--bg3) 50%, #1a1208 100%);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(212,169,106,0.08) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .cta-banner .container { position: relative; }
+    .cta-banner h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4.5vw, 3.5rem);
+      font-weight: 900;
+      color: var(--white);
+      margin-bottom: 1rem;
+      line-height: 1.1;
+    }
+    .cta-banner h2 em { font-style: italic; color: var(--gold); }
+    .cta-banner p {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 480px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.65;
+    }
+
+    /* ─── Footer ────────────────────────────────────────────────────── */
+    footer {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      padding: 3rem 2rem 2rem;
+    }
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .footer-links {
+      display: flex;
+      gap: 1.75rem;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color var(--transition);
+    }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-copy {
+      font-size: 0.75rem;
+      color: rgba(138,130,120,0.6);
+      letter-spacing: 0.04em;
+    }
+    .footer-bottom {
+      max-width: 1100px;
+      margin: 2rem auto 0;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-bottom p {
+      font-size: 0.72rem;
+      color: rgba(138,130,120,0.5);
+    }
+
+    /* ─── Responsive ─────────────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links, .nav-cta { display: none; }
+      .nav-toggle { display: flex; }
+
+      .stats-inner { grid-template-columns: repeat(2, 1fr); }
+      .stat-item:nth-child(2) { border-right: none; }
+      .stat-item:nth-child(3) { border-right: 1px solid var(--border); }
+      .stat-item:nth-child(4) { border-right: none; }
+
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .about-visual { order: -1; max-width: 420px; margin: 0 auto; }
+      .about-badge { left: 0; }
+
+      .videos-grid { grid-template-columns: 1fr; }
+      .video-card.featured .video-embed { aspect-ratio: 16/9; }
+
+      .business-grid { grid-template-columns: 1fr; }
+      .biz-card.wide { grid-column: 1; }
+
+      .social-grid { grid-template-columns: repeat(2, 1fr); }
+
+      .videos-header { flex-direction: column; align-items: flex-start; }
+
+      section { padding: 5rem 1.5rem; }
+    }
+
+    @media (max-width: 540px) {
+      .hero h1 { font-size: 2.8rem; }
+      .stats-inner { grid-template-columns: 1fr 1fr; gap: 0; }
+      .stat-item { border-right: none; border-bottom: 1px solid var(--border); padding: 1.25rem 0.5rem; }
+      .stat-item:last-child { border-bottom: none; }
+      .social-grid { grid-template-columns: 1fr 1fr; }
+      .hero-actions { flex-direction: column; align-items: center; }
+      .btn-primary, .btn-secondary { width: 100%; max-width: 280px; justify-content: center; }
+    }
+
+    /* ─── Mobile nav open state ─────────────────────────────────────── */
+    .mobile-nav {
+      display: none;
+      flex-direction: column;
+      position: fixed;
+      inset: 0;
+      background: rgba(17,16,16,0.97);
+      backdrop-filter: blur(20px);
+      z-index: 99;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -0.01em;
+      transition: color var(--transition);
+    }
+    .mobile-nav a:hover { color: var(--gold); }
+    .mobile-nav-close {
+      position: absolute;
+      top: 1.5rem; right: 1.5rem;
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 1.5rem;
+      line-height: 1;
+      padding: 0.5rem;
+    }
+
+    /* ─── Fade-in on scroll ─────────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
   </style>
 </head>
 <body>
-  <div style="text-align:center">
-    <h1>KM Web</h1>
-    <p>Coming soon.</p>
+
+  <!-- ── Mobile Nav ─────────────────────────────────────────── -->
+  <nav id="mobile-nav-overlay" class="mobile-nav" aria-label="Mobile navigation">
+    <button class="mobile-nav-close" id="close-mobile-nav" aria-label="Close menu">&#10005;</button>
+    <a href="#about" onclick="closeMobileNav()">About</a>
+    <a href="#videos" onclick="closeMobileNav()">Videos</a>
+    <a href="#philosophy" onclick="closeMobileNav()">Philosophy</a>
+    <a href="#connect" onclick="closeMobileNav()">Connect</a>
+    <a href="https://kmtools.com" target="_blank" rel="noopener" style="color: var(--gold);">KM Tools</a>
+  </nav>
+
+  <!-- ── Nav ───────────────────────────────────────────────── -->
+  <nav id="main-nav" aria-label="Main navigation">
+    <span class="nav-logo">Jonathan Katz-Moses</span>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#videos">Videos</a></li>
+      <li><a href="#philosophy">Philosophy</a></li>
+      <li><a href="#connect">Connect</a></li>
+    </ul>
+    <a href="https://kmtools.com" target="_blank" rel="noopener" class="nav-cta">KM Tools &rarr;</a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ── Hero ──────────────────────────────────────────────── -->
+  <section class="hero" id="home">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">Santa Barbara, CA &mdash; Founder &amp; CEO, KM Tools</div>
+      <h1>Jonathan<br><span class="accent">Katz-Moses</span></h1>
+      <p class="hero-sub">
+        Woodworker. Educator. Entrepreneur. Known as the
+        <strong style="color:var(--gold);">King of the Dovetail Joint</strong>
+        &mdash; building tools, content, and community that push the craft forward.
+      </p>
+      <div class="hero-actions">
+        <a href="#videos" class="btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          Watch Videos
+        </a>
+        <a href="https://kmtools.com" target="_blank" rel="noopener" class="btn-secondary">
+          Visit KM Tools
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="hero-scroll" aria-hidden="true">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ── Stats Bar ─────────────────────────────────────────── -->
+  <div class="stats-bar" id="stats">
+    <div class="stats-inner">
+      <div class="stat-item reveal">
+        <div class="stat-number">590K+</div>
+        <div class="stat-label">YouTube Subscribers</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-1">
+        <div class="stat-number">75M+</div>
+        <div class="stat-label">Video Views</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-2">
+        <div class="stat-number">$10M</div>
+        <div class="stat-label">2025 Revenue (Projected)</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-3">
+        <div class="stat-number">400+</div>
+        <div class="stat-label">Videos Published</div>
+      </div>
+    </div>
   </div>
+
+  <!-- ── About ─────────────────────────────────────────────── -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-visual reveal">
+          <div class="about-img-wrap">
+            <div class="about-img-placeholder">
+              <!-- Woodgrain SVG placeholder -->
+              <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="200" height="200" rx="8" fill="#2a2218"/>
+                <path d="M0 60 Q50 50 100 60 Q150 70 200 60" stroke="#d4a96a" stroke-width="1.5" fill="none"/>
+                <path d="M0 80 Q60 68 100 80 Q140 92 200 80" stroke="#d4a96a" stroke-width="1" fill="none" opacity="0.6"/>
+                <path d="M0 100 Q40 88 100 100 Q160 112 200 100" stroke="#d4a96a" stroke-width="1.5" fill="none"/>
+                <path d="M0 120 Q55 108 100 120 Q145 132 200 120" stroke="#d4a96a" stroke-width="1" fill="none" opacity="0.6"/>
+                <path d="M0 140 Q50 128 100 140 Q150 152 200 140" stroke="#d4a96a" stroke-width="1.5" fill="none"/>
+                <circle cx="100" cy="100" r="40" stroke="#d4a96a" stroke-width="0.8" fill="none" opacity="0.3"/>
+                <circle cx="100" cy="100" r="28" stroke="#d4a96a" stroke-width="0.6" fill="none" opacity="0.2"/>
+                <text x="100" y="108" text-anchor="middle" font-family="serif" font-size="14" fill="#d4a96a" opacity="0.4">JKM</text>
+              </svg>
+            </div>
+          </div>
+          <div class="about-badge">
+            <span class="badge-title">Est. in Santa Barbara</span>
+            <span class="badge-text">King of the Dovetail</span>
+          </div>
+        </div>
+
+        <div class="about-content">
+          <p class="section-label">About Jonathan</p>
+          <h2 class="section-title">Craft, <em>Community</em>,<br>and Commerce</h2>
+          <div class="divider"></div>
+          <p>
+            Jonathan Katz-Moses turned a passion for woodworking into one of the most trusted names
+            in the craft. From his 33,000 sq ft facility in Santa Barbara, CA, he leads a team of 15
+            building premium woodworking tools and producing no-nonsense educational content that has
+            earned him 590K+ YouTube subscribers and over 75 million views.
+          </p>
+          <p>
+            As Founder &amp; CEO of <strong style="color:var(--gold);">KM Tools</strong>, Jonathan
+            has grown the business to $6M in revenue in 2024 — on track for $10M in 2025 — backed
+            by a $2M investment from Slow Ventures in August 2025. His philosophy is simple: create
+            real value, take no sponsorships, and always serve the community first.
+          </p>
+          <p>
+            "When I think about my legacy, I want to be known as an innovator who supported
+            the community."
+          </p>
+
+          <div class="about-pills">
+            <span class="pill">Woodworking</span>
+            <span class="pill">Tool Design</span>
+            <span class="pill">YouTube Creator</span>
+            <span class="pill">Entrepreneur</span>
+            <span class="pill">Santa Barbara, CA</span>
+            <span class="pill">Slow Ventures</span>
+            <span class="pill">No Sponsorships</span>
+          </div>
+
+          <a href="https://kmtools.com" target="_blank" rel="noopener" class="about-km-link">
+            Explore KM Tools
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Videos ─────────────────────────────────────────────── -->
+  <section class="videos" id="videos">
+    <div class="container">
+      <div class="videos-header">
+        <div>
+          <p class="section-label">YouTube &mdash; 590K+ Subscribers</p>
+          <h2 class="section-title">Watch the <em>Content</em></h2>
+        </div>
+        <a href="https://www.youtube.com/@katzmoseswoodworking" target="_blank" rel="noopener" class="btn-secondary">
+          Full Channel &rarr;
+        </a>
+      </div>
+
+      <!-- Featured channel embed -->
+      <div class="video-card featured reveal">
+        <div class="video-embed">
+          <iframe
+            src="https://www.youtube.com/embed?listType=user_uploads&list=UCxbnf-a7qlyT3tT-B9N4ElA&index=0"
+            title="Katz-Moses Woodworking Channel"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+            loading="lazy">
+          </iframe>
+        </div>
+        <div class="video-info">
+          <p class="video-tag">Latest Upload</p>
+          <p class="video-title">Katz-Moses Woodworking &mdash; New Videos Every Week</p>
+        </div>
+      </div>
+
+      <div class="videos-grid" style="margin-top:1.5rem;">
+        <div class="video-card reveal">
+          <div class="video-embed">
+            <iframe
+              src="https://www.youtube.com/embed/videoseries?list=UCxbnf-a7qlyT3tT-B9N4ElA"
+              title="The 10 Woodworking Commandments"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+              loading="lazy">
+            </iframe>
+          </div>
+          <div class="video-info">
+            <p class="video-tag">Most Popular</p>
+            <p class="video-title">The 10 Woodworking Commandments You Need To Know!</p>
+          </div>
+        </div>
+
+        <div class="video-card reveal reveal-delay-1">
+          <div class="video-embed">
+            <iframe
+              src="https://www.youtube.com/embed/videoseries?list=UCxbnf-a7qlyT3tT-B9N4ElA&index=1"
+              title="French Cleat Reinvented"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+              loading="lazy">
+            </iframe>
+          </div>
+          <div class="video-info">
+            <p class="video-tag">Tool Innovation</p>
+            <p class="video-title">The French Cleat Reinvented: A New Era in Tool Storage</p>
+          </div>
+        </div>
+
+        <div class="video-card reveal reveal-delay-2">
+          <div class="video-embed">
+            <iframe
+              src="https://www.youtube.com/embed/videoseries?list=UCxbnf-a7qlyT3tT-B9N4ElA&index=2"
+              title="No BS Series"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+              loading="lazy">
+            </iframe>
+          </div>
+          <div class="video-info">
+            <p class="video-tag">No BS Series</p>
+            <p class="video-title">No BS Video Series &mdash; Real Talk, Real Results</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="videos-cta">
+        <a href="https://www.youtube.com/@katzmoseswoodworking" target="_blank" rel="noopener" class="btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          See All 400+ Videos
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Quotes ─────────────────────────────────────────────── -->
+  <section class="quotes" id="philosophy">
+    <div class="quotes-container">
+      <div style="text-align:center; margin-bottom:3rem;">
+        <p class="section-label">In His Own Words</p>
+        <h2 class="section-title">The <em>Philosophy</em></h2>
+      </div>
+      <div class="quotes-track-wrap">
+        <div class="quotes-carousel" id="quotes-carousel">
+
+          <div class="quote-card">
+            <span class="quote-mark">&ldquo;</span>
+            <p class="quote-text">The act of creating is an innate human need. And when you harness it, you'll be amazed at what opportunities it can bring.</p>
+            <span class="quote-attr">Jonathan Katz-Moses</span>
+          </div>
+
+          <div class="quote-card">
+            <span class="quote-mark">&ldquo;</span>
+            <p class="quote-text">You're as popular as your least-viewed video in a year. And those people will support you in anything you do.</p>
+            <span class="quote-attr">On Building a Loyal Audience</span>
+          </div>
+
+          <div class="quote-card">
+            <span class="quote-mark">&ldquo;</span>
+            <p class="quote-text">I don't need 50 million views. I need 100,000 loyal viewers and that's it.</p>
+            <span class="quote-attr">On Depth Over Reach</span>
+          </div>
+
+          <div class="quote-card">
+            <span class="quote-mark">&ldquo;</span>
+            <p class="quote-text">When I think about my legacy, I want to be known as an innovator who supported the community.</p>
+            <span class="quote-attr">On Legacy</span>
+          </div>
+
+          <div class="quote-card">
+            <span class="quote-mark">&ldquo;</span>
+            <p class="quote-text">You have to manage cash flow like a lunatic.</p>
+            <span class="quote-attr">On Running a Business</span>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="quotes-dots" id="quotes-dots">
+        <button class="dot active" data-index="0" aria-label="Quote 1"></button>
+        <button class="dot" data-index="1" aria-label="Quote 2"></button>
+        <button class="dot" data-index="2" aria-label="Quote 3"></button>
+        <button class="dot" data-index="3" aria-label="Quote 4"></button>
+        <button class="dot" data-index="4" aria-label="Quote 5"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Business ───────────────────────────────────────────── -->
+  <section class="business" id="business">
+    <div class="container">
+      <div style="max-width:600px; margin-bottom:3.5rem;">
+        <p class="section-label">KM Tools &mdash; Santa Barbara, CA</p>
+        <h2 class="section-title">Building a <em>Real</em> Business</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="business-grid">
+        <div class="biz-card reveal">
+          <div class="biz-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+              <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+          </div>
+          <h3>33,000 sq ft Facility</h3>
+          <p>A full-scale manufacturing and content studio in Santa Barbara, California — home to 15 employees and the full KM Tools product line.</p>
+        </div>
+
+        <div class="biz-card reveal reveal-delay-1">
+          <div class="biz-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <line x1="12" y1="1" x2="12" y2="23"/>
+              <path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>
+            </svg>
+          </div>
+          <h3>$6M → $10M Revenue</h3>
+          <p>$6M in 2024 revenue with a clear trajectory to $10M in 2025 — driven by premium tool sales, a loyal audience, and zero dependence on sponsorships.</p>
+        </div>
+
+        <div class="biz-card reveal">
+          <div class="biz-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <h3>$2M from Slow Ventures</h3>
+          <p>In August 2025, KM Tools closed a $2M investment from Slow Ventures — backing the next phase of product development and growth.</p>
+        </div>
+
+        <div class="biz-card reveal reveal-delay-1">
+          <div class="biz-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
+            </svg>
+          </div>
+          <h3>15-Person Team</h3>
+          <p>A focused, skilled team of 15 people dedicated to building the best woodworking tools and content in the industry.</p>
+        </div>
+
+        <div class="biz-card wide reveal">
+          <div class="biz-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <h3>The No-BS Philosophy</h3>
+          <p style="margin-bottom:1rem;">Jonathan built KM Tools on a foundation of absolute honesty with his audience. No sponsorships. No fluff. No compromise.</p>
+          <ul class="philosophy-list">
+            <li>Zero sponsored content — every product recommendation is genuine</li>
+            <li>Independent funding through product sales and community support</li>
+            <li>Content driven by what woodworkers actually need to know</li>
+            <li>Direct relationship between creator and community — no middlemen</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Social / Connect ───────────────────────────────────── -->
+  <section class="social" id="connect">
+    <div class="container">
+      <div style="text-align:center; margin-bottom:1rem;">
+        <p class="section-label">Follow Along</p>
+        <h2 class="section-title">Stay <em>Connected</em></h2>
+      </div>
+
+      <div class="social-grid">
+        <a href="https://www.youtube.com/@katzmoseswoodworking" target="_blank" rel="noopener" class="social-card reveal">
+          <div class="social-icon si-yt">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3.01 3.01 0 00-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5a3.01 3.01 0 00-2.1 2.1C0 8.1 0 12 0 12s0 3.9.5 5.8a3.01 3.01 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3.01 3.01 0 002.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+          </div>
+          <span class="social-name">YouTube</span>
+          <span class="social-stat">590K+</span>
+          <span class="social-handle">@katzmoseswoodworking</span>
+        </a>
+
+        <a href="https://www.instagram.com/jkatzmoses/" target="_blank" rel="noopener" class="social-card reveal reveal-delay-1">
+          <div class="social-icon si-ig">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </div>
+          <span class="social-name">Instagram</span>
+          <span class="social-stat">Behind the Scenes</span>
+          <span class="social-handle">@jkatzmoses</span>
+        </a>
+
+        <a href="https://www.tiktok.com/@katzmoseswoodworking" target="_blank" rel="noopener" class="social-card reveal reveal-delay-2">
+          <div class="social-icon si-tt">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.19 8.19 0 004.79 1.54V6.79a4.85 4.85 0 01-1.02-.1z"/></svg>
+          </div>
+          <span class="social-name">TikTok</span>
+          <span class="social-stat">Short-Form</span>
+          <span class="social-handle">@katzmoseswoodworking</span>
+        </a>
+
+        <a href="https://www.linkedin.com/in/jonathan-katz-moses-61449963/" target="_blank" rel="noopener" class="social-card reveal reveal-delay-3">
+          <div class="social-icon si-li">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </div>
+          <span class="social-name">LinkedIn</span>
+          <span class="social-stat">Business</span>
+          <span class="social-handle">Jonathan Katz-Moses</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA Banner ──────────────────────────────────────────── -->
+  <div class="cta-banner">
+    <div class="container">
+      <h2>Ready to Elevate Your <em>Craft?</em></h2>
+      <p>Discover the tools Jonathan designs for woodworkers who take their work seriously.</p>
+      <div class="hero-actions">
+        <a href="https://kmtools.com" target="_blank" rel="noopener" class="btn-primary">
+          Shop KM Tools
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </a>
+        <a href="https://www.youtube.com/@katzmoseswoodworking" target="_blank" rel="noopener" class="btn-secondary">
+          Subscribe on YouTube
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Footer ─────────────────────────────────────────────── -->
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-logo">Jonathan Katz-Moses</span>
+      <ul class="footer-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#videos">Videos</a></li>
+        <li><a href="#philosophy">Philosophy</a></li>
+        <li><a href="#connect">Connect</a></li>
+        <li><a href="https://kmtools.com" target="_blank" rel="noopener">KM Tools</a></li>
+      </ul>
+      <div class="footer-copy">
+        <a href="https://www.youtube.com/@katzmoseswoodworking" target="_blank" rel="noopener" style="color:var(--muted);">YouTube</a>
+        &nbsp;&middot;&nbsp;
+        <a href="https://www.instagram.com/jkatzmoses/" target="_blank" rel="noopener" style="color:var(--muted);">Instagram</a>
+        &nbsp;&middot;&nbsp;
+        <a href="https://www.tiktok.com/@katzmoseswoodworking" target="_blank" rel="noopener" style="color:var(--muted);">TikTok</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Jonathan Katz-Moses / KM Tools. Santa Barbara, CA.</p>
+      <p>
+        <a href="https://kmtools.com" target="_blank" rel="noopener" style="color:var(--muted);">kmtools.com</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- ── JS ─────────────────────────────────────────────────── -->
+  <script>
+    // Nav scroll effect
+    const nav = document.getElementById('main-nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    // Mobile nav
+    const toggle = document.getElementById('nav-toggle');
+    const overlay = document.getElementById('mobile-nav-overlay');
+    const closeBtn = document.getElementById('close-mobile-nav');
+
+    toggle.addEventListener('click', () => overlay.classList.add('open'));
+    closeBtn.addEventListener('click', () => overlay.classList.remove('open'));
+    function closeMobileNav() { overlay.classList.remove('open'); }
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => io.observe(el));
+
+    // Quotes carousel dots
+    const carousel = document.getElementById('quotes-carousel');
+    const dots = document.querySelectorAll('.dot');
+
+    function updateDots() {
+      const cards = carousel.querySelectorAll('.quote-card');
+      let closest = 0;
+      let minDist = Infinity;
+      cards.forEach((card, i) => {
+        const rect = card.getBoundingClientRect();
+        const carouselRect = carousel.getBoundingClientRect();
+        const dist = Math.abs(rect.left - carouselRect.left);
+        if (dist < minDist) { minDist = dist; closest = i; }
+      });
+      dots.forEach((d, i) => d.classList.toggle('active', i === closest));
+    }
+
+    carousel.addEventListener('scroll', updateDots, { passive: true });
+
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        const idx = parseInt(dot.dataset.index);
+        const cards = carousel.querySelectorAll('.quote-card');
+        cards[idx].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+      });
+    });
+
+    // Animate stat numbers
+    function animateCount(el, target, suffix, duration) {
+      const start = performance.now();
+      const isFloat = target % 1 !== 0;
+      function tick(now) {
+        const t = Math.min((now - start) / duration, 1);
+        const ease = t < 0.5 ? 2*t*t : -1+(4-2*t)*t;
+        const val = ease * target;
+        el.textContent = (isFloat ? val.toFixed(1) : Math.round(val).toLocaleString()) + suffix;
+        if (t < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    const statNumbers = document.querySelectorAll('.stat-number');
+    const statData = [
+      { target: 590, suffix: 'K+', duration: 1400 },
+      { target: 75,  suffix: 'M+', duration: 1200 },
+      { target: 10,  suffix: 'M',  duration: 1000, prefix: '$' },
+      { target: 400, suffix: '+',  duration: 1300 },
+    ];
+
+    const statIo = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const idx = [...statNumbers].indexOf(e.target);
+          const d = statData[idx];
+          if (d) {
+            if (d.prefix) {
+              e.target.textContent = d.prefix + '0' + d.suffix;
+              const origAnimate = animateCount;
+              const start = performance.now();
+              const duration = d.duration;
+              const target = d.target;
+              const suffix = d.suffix;
+              function tick(now) {
+                const t = Math.min((now - start) / duration, 1);
+                const ease = t < 0.5 ? 2*t*t : -1+(4-2*t)*t;
+                const val = ease * target;
+                e.target.textContent = '$' + Math.round(val) + suffix;
+                if (t < 1) requestAnimationFrame(tick);
+              }
+              requestAnimationFrame(tick);
+            } else {
+              animateCount(e.target, d.target, d.suffix, d.duration);
+            }
+          }
+          statIo.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    statNumbers.forEach(el => statIo.observe(el));
+  </script>
 </body>
 </html>
